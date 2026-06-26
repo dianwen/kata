@@ -1,0 +1,13 @@
+#!/sbin/openrc-run
+# kata-agent — in-guest exec endpoint for kata-server (AF_VSOCK port 1024).
+# Source: microvm-init/agent/; installed by make-rootfs.sh.
+
+description="kata guest agent (exec over vsock)"
+command="/usr/local/bin/kata-agent"
+supervisor="supervise-daemon"
+output_log="/var/log/kata-agent.log"
+error_log="/var/log/kata-agent.log"
+
+depend() {
+	after bootmisc
+}

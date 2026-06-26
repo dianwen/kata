@@ -1,0 +1,8 @@
+{
+  "name": "demo",
+  "cpus": 2,
+  "memory": "2048M",
+  "disk": "8G",
+  "kernel": "https://s3.amazonaws.com/spec.ccfc.min/firecracker-ci/v1.10/aarch64/vmlinux-6.1.102",
+  "rootfs": "https://s3.amazonaws.com/spec.ccfc.min/firecracker-ci/v1.10/aarch64/ubuntu-22.04.squashfs"
+}

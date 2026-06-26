@@ -1,0 +1,30 @@
+# --- init / base ---
+alpine-base
+openrc
+busybox-openrc
+util-linux            # agetty, blkid, mount
+e2fsprogs             # fsck / resize2fs inside the guest
+# --- networking ---
+iproute2
+iptables              # dockerd needs the userspace binaries even with built-in kernel netfilter
+ip6tables
+ca-certificates
+curl
+# --- requested tooling ---
+git
+openssh
+openssh-server-common-openrc   # /etc/init.d/sshd
+bash
+tzdata
+# --- docker ---
+docker                # meta pkg -> docker-engine + docker-cli + containerd + runc (community repo)
+docker-cli
+docker-openrc         # /etc/init.d/docker
+containerd
+# --- Claude Code runtime deps ---
+nodejs                # Claude Code is a Node CLI
+npm
+ripgrep               # musl-native rg; Claude Code's bundled rg is glibc-linked
+libstdc++             # native-addon / native-installer support on musl
+libgcc
+gcompat               # glibc shim, in case the native installer is used instead of npm

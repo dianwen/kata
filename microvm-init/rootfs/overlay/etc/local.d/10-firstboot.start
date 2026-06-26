@@ -1,0 +1,5 @@
+#!/bin/sh
+# Generate unique SSH host keys on first boot (not baked into the image).
+ssh-keygen -A
+# Grow the filesystem if the backing image was resized after build.
+resize2fs /dev/vda 2>/dev/null || true

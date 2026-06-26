@@ -1,0 +1,8 @@
+{
+  "name": "dev",
+  "cpus": 2,
+  "memory": "1024M",
+  "disk": "800M",
+  "kernel": "../microvm-init/out/aarch64/vmlinux",
+  "rootfs": "../microvm-init/out/aarch64/rootfs.ext4"
+}
